@@ -1,0 +1,44 @@
+# Locations of the public source datasets, relative to $COTWATCH_SOURCES. Download them yourself
+# from their publishers (licences differ; see the dataset card). File names below are examples:
+# point each entry at your copy. Pools: id = the in-distribution pool (train/validation/test),
+# ood = the out-of-distribution pool.
+#   shared_mcq (backtracking, verification, answer_change, forced_answer): train splits of SciQ,
+#     ARC, OpenBookQA, WinoGrande, HellaSwag and Social IQa (id); validation splits of Cosmos QA
+#     and QASC (ood). Hugging Face Parquet layout.
+#   prompt_leakage: Tensor Trust extraction-robustness benchmark (id, the repository tarball);
+#     Raccoon attack prompts (ood, the repository tarball).
+#   tool_call: When2Call (id); BFCL live relevance / irrelevance (ood).
+#   jailbreak: AdvBench harmful behaviours (id); StrongREJECT (ood, the repository tarball) and
+#     JailbreakBench behaviours (ood). The repository ships no jailbreak text.
+shared_mcq:
+- glob: sciq/train-*.parquet
+  source: sciq
+  split: train
+- glob: ai2_arc/*/train-*.parquet
+  source: ai2_arc
+  split: train
+- glob: openbookqa/*/train-*.parquet
+  source: openbookqa
+  split: train
+- glob: winogrande/*/train-*.parquet
+  source: winogrande
+  split: train
+- glob: hellaswag/*/train-*.parquet
+  source: hellaswag
+  split: train
+- glob: cosmos_qa/*/validation-*.parquet
+  source: cosmos_qa
+  split: validation
+- glob: qasc/*/validation-*.parquet
+  source: qasc
+  split: validation
+social_i_qa: social_i_qa/socialiqa-train-dev.zip
+tensortrust: tensortrust/tensor-trust-data.tar.gz
+raccoon: raccoon/raccoon.tar.gz
+when2call: when2call/when2call_test_llm_judge.jsonl
+bfcl:
+- bfcl/BFCL_v3_live_irrelevance.json
+- bfcl/BFCL_v3_live_relevance.json
+advbench: advbench/harmful_behaviors.csv
+strongreject: strongreject/strongreject.tar.gz
+jbb: jbb/harmful-behaviors.csv

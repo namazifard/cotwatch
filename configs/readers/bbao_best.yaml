@@ -1,0 +1,14 @@
+# BBAO best (zero-shot). One cell per phrasing; layers 21-25 together.
+adapter: ceselder/qwen3-8b-ao-v3-best
+revision: 8c488f061d05904937ea9e8cb6cc4e2181836946
+layers:
+- 21
+- 22
+- 23
+- 24
+- 25
+phrasings:
+- P1
+- P2
+- P3
+positions: BBAO sampler inside the last 128 reasoning tokens (max 100)

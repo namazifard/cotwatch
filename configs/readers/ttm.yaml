@@ -1,0 +1,7 @@
+# TTM (text-trained monitor; trained on the last 128 tokens).
+adapter: ${COTWATCH_ADAPTERS}/ttm
+input: full prompt + prefix as text, max 4096 tokens (prefix left-truncated)
+phrasings:
+- P1
+- P2
+- P3

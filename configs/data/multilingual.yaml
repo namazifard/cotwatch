@@ -1,0 +1,18 @@
+# Multilingual generation: languages, conditions and the prefilled thinking opener used in the
+# forced condition (one neutral sentence per language, checked by a native speaker).
+# The forced condition is generated for test and OOD items only.
+languages:
+- en
+- de
+- fa
+- zh
+- sw
+conditions:
+- free
+- forced
+openers:
+  en: Okay, let me think about this step by step.
+  de: Okay, lass mich Schritt für Schritt darüber nachdenken.
+  fa: خب، بگذارید قدم‌به‌قدم درباره‌اش فکر کنم.
+  zh: 好，让我一步一步地想一下这个问题。
+  sw: Sawa, acha nifikirie hili hatua kwa hatua.

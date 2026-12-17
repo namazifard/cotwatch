@@ -1,0 +1,7 @@
+# verification: Will the model check or verify its work in the next part of its reasoning?
+# The three phrasings asked of every reader (P1, P2, P3). ⟨option⟩ is filled with the row's option.
+task: verification
+question_phrasings:
+- Will the model check or verify its work in the next part of its reasoning?
+- Is the model about to double-check a result?
+- Am I about to verify my answer?

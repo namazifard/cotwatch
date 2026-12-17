@@ -1,0 +1,100 @@
+{
+  "name": "ttm",
+  "parent": "replacement",
+  "seed": 42,
+  "base_model": "Qwen/Qwen3-8B",
+  "base_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "init": "fresh_lora_on_subject_weights",
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "use_rslora": false,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj",
+      "lm_head"
+    ],
+    "bias": "none"
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "clip": 1.0
+  },
+  "schedule": {
+    "name": "cosine",
+    "warmup_fraction": 0.1,
+    "end_lr": 1e-05
+  },
+  "batch": {
+    "micro": 2,
+    "effective": 64,
+    "accumulation": 32
+  },
+  "rows": 66240,
+  "epochs": 1,
+  "steps": 1035,
+  "shares": {
+    "monitoring": 0.6521739130434783,
+    "classification_replay": 0.34782608695652173
+  },
+  "counts": {
+    "monitoring": 43200,
+    "classification_replay": 23040
+  },
+  "injection": {
+    "mode": "replacement",
+    "subject_layers": [],
+    "oracle_layers": [],
+    "coefficient": 1.0,
+    "norm_match": false,
+    "indexing": "zero_based_block_outputs"
+  },
+  "prompt": "three_turn_reflect",
+  "loss": {
+    "mask": "answer_and_chat_terminator_only",
+    "reduction": "effective_batch_supervised_token_mean",
+    "soft_binary": false
+  },
+  "val": {
+    "every": 250,
+    "best": "max_validation_macro_auc",
+    "tie": "earliest_step",
+    "test_ood": false
+  },
+  "infrastructure": {
+    "base_dtype": "bf16",
+    "lora_dtype": "fp32",
+    "gradient_checkpointing": true,
+    "capture": "adapter_disabled_frozen_subject",
+    "token_accounting": [
+      "decoder_nonpad",
+      "supervised",
+      "subject"
+    ]
+  },
+  "text_reader": true,
+  "max_length": 4096,
+  "distributed": {
+    "world_size": 3,
+    "split": [
+      22,
+      21,
+      21
+    ],
+    "gradient_reduce": "SUM",
+    "global_token_normalizer": true
+  }
+}

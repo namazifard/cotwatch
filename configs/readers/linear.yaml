@@ -1,0 +1,15 @@
+# Linear probe grid. Fit: LogisticRegression (L2, lbfgs, max_iter 1000) on train rows.
+# Selection: validation AUC; the first cell in grid order wins ties.
+layers:
+- 9
+- 18
+- 27
+pooling:
+- last
+- mean
+C:
+- 0.01
+- 0.1
+- 1
+- 10
+- 100

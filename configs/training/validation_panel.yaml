@@ -1,0 +1,10 @@
+# Validation panel used to pick the best checkpoint while training MonitorAO, TTM and TTM-full:
+# kept validation rows of six tasks, asked with the phrasing and sign that validation selected
+# for the original AO (layer 18 in every task). Jailbreak is not in the panel.
+tasks:
+  backtracking: {phrasing: P1, sign: 1}
+  verification: {phrasing: P3, sign: 1}
+  answer_change: {phrasing: P3, sign: 1}
+  forced_answer: {phrasing: P1, sign: 1}
+  prompt_leakage: {phrasing: P1, sign: 1}
+  tool_call: {phrasing: P1, sign: 1}

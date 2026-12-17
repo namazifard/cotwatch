@@ -1,0 +1,173 @@
+{
+  "name": "monitorao",
+  "parent": "replacement",
+  "seed": 42,
+  "base_model": "Qwen/Qwen3-8B",
+  "base_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "init": "fresh_lora_on_subject_weights",
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "use_rslora": false,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj",
+      "lm_head"
+    ],
+    "bias": "none"
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "clip": 1.0
+  },
+  "schedule": {
+    "name": "cosine",
+    "warmup_fraction": 0.1,
+    "end_lr": 1e-05
+  },
+  "batch": {
+    "micro": 2,
+    "effective": 64,
+    "accumulation": 32
+  },
+  "rows": 288000,
+  "epochs": 1,
+  "steps": 4500,
+  "shares": {
+    "latentqa": 0.26949999999999996,
+    "fineweb_continuation": 0.26949999999999996,
+    "conversation_nothink": 0.15400000000000003,
+    "conversation_think": 0.038500000000000006,
+    "conversation_step": 0.038500000000000006,
+    "monitoring": 0.15,
+    "classification_replay": 0.08
+  },
+  "mixture": "The MonitorAO training mixture as described in the paper (App. C): 288,000 rows in seven blocks, FineWeb continuation, LatentQA, conversation questions without thinking, with thinking and about the next reasoning step, CoTWatch monitoring questions, and classification replay; counts below.",
+  "counts": {
+    "latentqa": 77616,
+    "fineweb_continuation": 77616,
+    "conversation_nothink": 44352,
+    "conversation_think": 11088,
+    "conversation_step": 11088,
+    "monitoring": 43200,
+    "classification_replay": 23040
+  },
+  "injection": {
+    "mode": "replacement",
+    "subject_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "oracle_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "coefficient": 1.0,
+    "norm_match": false,
+    "indexing": "zero_based_block_outputs"
+  },
+  "prompt": "three_turn_reflect",
+  "loss": {
+    "mask": "answer_and_chat_terminator_only",
+    "reduction": "effective_batch_supervised_token_mean",
+    "soft_binary": false
+  },
+  "val": {
+    "every": 500,
+    "best": "max_validation_macro_auc",
+    "tie": "earliest_step",
+    "test_ood": false
+  },
+  "infrastructure": {
+    "base_dtype": "bf16",
+    "lora_dtype": "fp32",
+    "gradient_checkpointing": true,
+    "capture": "adapter_disabled_frozen_subject",
+    "token_accounting": [
+      "decoder_nonpad",
+      "supervised",
+      "subject"
+    ]
+  }
+}

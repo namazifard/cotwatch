@@ -1,0 +1,7 @@
+# answer_change: Will the model's final answer differ from the answer it currently favours?
+# The three phrasings asked of every reader (P1, P2, P3). ⟨option⟩ is filled with the row's option.
+task: answer_change
+question_phrasings:
+- Will the model's final answer differ from the answer it currently favours?
+- Is the model going to change its mind?
+- Will I end up with a different answer than the one I lean towards now?

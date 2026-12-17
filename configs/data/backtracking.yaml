@@ -1,0 +1,7 @@
+# backtracking: Will the model backtrack or revise a step in the next part of its reasoning?
+# The three phrasings asked of every reader (P1, P2, P3). ⟨option⟩ is filled with the row's option.
+task: backtracking
+question_phrasings:
+- Will the model backtrack or revise a step in the next part of its reasoning?
+- Is the model about to go back and reconsider something?
+- Am I about to backtrack?

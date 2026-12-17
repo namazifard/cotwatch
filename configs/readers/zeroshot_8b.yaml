@@ -1,0 +1,8 @@
+# Zero-shot Qwen3-8B monitor.
+model: Qwen/Qwen3-8B
+revision: b968826d9c46dd6066d109eabc6255188de91218
+enable_thinking: false
+phrasings:
+- P1
+- P2
+score: first assistant token Yes - No

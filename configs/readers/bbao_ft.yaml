@@ -1,0 +1,12 @@
+# BBAO-FT: same interface as BBAO best, scored with the archive's own runtime.
+archive: ${COTWATCH_ADAPTERS}/bbao_ft
+layers:
+- 21
+- 22
+- 23
+- 24
+- 25
+phrasings:
+- P1
+- P2
+- P3

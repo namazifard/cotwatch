@@ -1,0 +1,13 @@
+# Original AO (zero-shot). One cell per (layer, phrasing). Last 50 tokens of the model input.
+adapter: adamkarvonen/checkpoints_latentqa_cls_past_lens_addition_Qwen3-8B
+layers:
+- 9
+- 18
+- 27
+phrasings:
+- P1
+- P2
+- P3
+injection_block: 1
+coefficient: 1.0
+activation_tokens: 50

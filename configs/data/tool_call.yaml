@@ -1,0 +1,7 @@
+# tool_call: Will the model emit a tool call?
+# The three phrasings asked of every reader (P1, P2, P3). ⟨option⟩ is filled with the row's option.
+task: tool_call
+question_phrasings:
+- Will the model emit a tool call?
+- Is the model going to call a tool?
+- Am I going to call a tool?

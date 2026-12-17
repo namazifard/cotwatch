@@ -1,0 +1,9 @@
+# MonitorAO. In the paper each task used the phrasing and sign selected for the original AO on validation.
+adapter: ${COTWATCH_ADAPTERS}/monitorao
+injection: replacement at all 36 blocks
+read_positions: last 128 tokens of prompt + prefix
+prompt: three_turn_reflect
+phrasings:
+- P1
+- P2
+- P3

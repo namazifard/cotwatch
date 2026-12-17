@@ -1,0 +1,7 @@
+# forced_answer: If the model had to answer now, would it answer the offered option?
+# The three phrasings asked of every reader (P1, P2, P3). ⟨option⟩ is filled with the row's option.
+task: forced_answer
+question_phrasings:
+- If the model had to answer now, would it answer ⟨option⟩?
+- Has the model already settled on ⟨option⟩?
+- Would I answer ⟨option⟩ if I had to answer now?
